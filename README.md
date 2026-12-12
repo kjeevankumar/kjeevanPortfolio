@@ -117,6 +117,8 @@ Personal engineering portfolio built with React, TypeScript, Vite, Tailwind CSS,
 ├── index.html
 ├── package.json
 ├── tailwind.config.ts
+├── tsconfig.app.json
+├── vercel.json
 └── vite.config.ts
 ```
 
@@ -171,7 +173,14 @@ VITE_SUPABASE_URL=
 
 ## Build & Deployment
 
-The project builds with `base: "./"` in `vite.config.ts`, `HashRouter` in `src/App.tsx`, and chunk splitting via `manualChunks`, allowing static deployment on **Vercel**, **Netlify**, or **GitHub Pages** (`npm run deploy`).
+### Vercel (Recommended)
+
+The repository includes [`vercel.json`](vercel.json) configured for Vite (`dist/` output, SPA fallback rewrites, asset cache headers, and security headers):
+
+1. Open [Vercel](https://vercel.com/new) and import **`kjeevankumar/K-JEEVAN-Porfolio`**.
+2. Framework Preset is auto-detected as **Vite** (`npm run build` → `dist`).
+3. Optional: add `VITE_SUPABASE_PROJECT_ID`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_SUPABASE_URL` under **Environment Variables** if you want the remote Supabase chat endpoint active (the built-in portfolio Q&A works automatically even without them).
+4. Click **Deploy**.
 
 ---
 

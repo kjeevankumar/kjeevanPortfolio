@@ -14,7 +14,7 @@ export default defineConfig(() => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
-  base: "./",
+  base: process.env.GITHUB_PAGES === "true" ? "./" : "/",
   build: {
     rollupOptions: {
       output: {

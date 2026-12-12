@@ -10,7 +10,9 @@ interface Message {
   content: string;
 }
 
-const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : '';
 
 interface AIChatbotProps {
   isOpen: boolean;
@@ -61,11 +63,15 @@ const AIChatbot: React.FC<AIChatbotProps> = ({ isOpen, setIsOpen }) => {
   }, [messages, isLoading]);
 
   const streamChat = async (userMessages: Message[]) => {
+    if (!CHAT_URL || !SUPABASE_KEY) {
+      throw new Error('Remote chat env not configured');
+    }
+
     const resp = await fetch(CHAT_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
       },
       body: JSON.stringify({ messages: userMessages }),
     });
